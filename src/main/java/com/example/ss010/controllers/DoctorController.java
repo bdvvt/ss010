@@ -1,10 +1,15 @@
 package com.example.ss010.controllers;
 
 import com.example.ss010.models.dto.req.DoctorReq;
+import com.example.ss010.models.dto.res.DoctorRes;
+import com.example.ss010.models.dto.res.PageResponse;
 import com.example.ss010.models.dto.wrapper.ApiResponse;
 import com.example.ss010.models.services.IDoctorService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -66,5 +71,21 @@ public class DoctorController {
                         .data(doctorService.findAll())
                         .build()
         );
+    }
+
+    @GetMapping("/pagination")
+    public ResponseEntity<ApiResponse<PageResponse<DoctorRes>>> getDoctor(
+            @PageableDefault(
+                    page = 0,
+                    size = 5,
+                    sort = "id",
+                    direction = Sort.Direction.ASC
+            ) Pageable pageable, @RequestParam(value = "search", required = false) String search
+    ){
+        return ResponseEntity.ok(ApiResponse.<PageResponse<DoctorRes>>builder()
+                .message("Fetched doctor successfully")
+                .code(200)
+                .data(doctorService.getPagedDoctor(pageable, search))
+                .build());
     }
 }

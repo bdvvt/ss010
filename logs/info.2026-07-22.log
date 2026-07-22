@@ -1,0 +1,16 @@
+2026-07-22 19:47:48.708 [restartedMain] INFO  com.example.ss010.Ss010Application - Starting Ss010Application using Java 21.0.11 with PID 20788 (C:\Users\ADMIN88\jvabackend\ss010\build\classes\java\main started by ADMIN88 in C:\Users\ADMIN88\jvabackend\ss010)
+2026-07-22 19:47:48.708 [restartedMain] INFO  com.example.ss010.Ss010Application - No active profile set, falling back to 1 default profile: "default"
+2026-07-22 19:47:48.950 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Starting...
+2026-07-22 19:47:49.007 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-29 - Added connection org.postgresql.jdbc.PgConnection@489768f6
+2026-07-22 19:47:49.010 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Start completed.
+2026-07-22 19:47:49.486 [restartedMain] INFO  com.example.ss010.Ss010Application - Started Ss010Application in 0.997 seconds (process running for 3069.405)
+2026-07-22 19:47:50.903 [Thread-113] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Shutdown initiated...
+2026-07-22 19:47:50.904 [Thread-113] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-29 - Shutdown completed.
+2026-07-22 19:47:50.974 [restartedMain] INFO  com.example.ss010.Ss010Application - Starting Ss010Application using Java 21.0.11 with PID 20788 (C:\Users\ADMIN88\jvabackend\ss010\build\classes\java\main started by ADMIN88 in C:\Users\ADMIN88\jvabackend\ss010)
+2026-07-22 19:47:50.974 [restartedMain] INFO  com.example.ss010.Ss010Application - No active profile set, falling back to 1 default profile: "default"
+2026-07-22 19:47:51.150 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Starting...
+2026-07-22 19:47:51.174 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-30 - Added connection org.postgresql.jdbc.PgConnection@344367e8
+2026-07-22 19:47:51.174 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Start completed.
+2026-07-22 19:47:51.366 [restartedMain] INFO  com.example.ss010.Ss010Application - Started Ss010Application in 0.414 seconds (process running for 3071.285)
+2026-07-22 21:51:06.039 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Shutdown initiated...
+2026-07-22 21:51:06.049 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-30 - Shutdown completed.
