@@ -2,6 +2,7 @@ package com.example.ss010.exceptions;
 
 import com.example.ss010.models.dto.wrapper.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,11 +11,11 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpServerErrorException;
-import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -29,6 +30,8 @@ public class GlobalExceptionHandler {
                     );
                 }
         );
+
+        log.error("Exception {}",e.getMessage());
 
         return ResponseEntity.badRequest().body(
                 ErrorResponse.builder()
@@ -53,11 +56,26 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<?> handleAllExceptions(Exception e, HttpServletRequest request) {
+        log.error("Lỗi hệ thống xảy ra: ", e);
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+                ErrorResponse.builder()
+                        .status(500)
+                        .error("Internal Server Error")
+                        .message(e.getMessage())
+                        .path(request.getRequestURI())
+                        .build()
+        );
+    }
+
     @ExceptionHandler(HttpServerErrorException.InternalServerError.class)
     public ResponseEntity<?> handleInternalServerError(
             HttpServletRequest request,
             HttpServerErrorException.InternalServerError e
     ) {
+        log.error("Lỗi hệ thống xảy ra: ", e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
                 ErrorResponse.builder()
                         .status(500)

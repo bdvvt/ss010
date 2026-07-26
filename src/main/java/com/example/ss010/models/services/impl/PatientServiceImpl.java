@@ -7,16 +7,19 @@ import com.example.ss010.models.entities.Patient;
 import com.example.ss010.models.repositories.IPatientRepository;
 import com.example.ss010.models.services.IPatientService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PatientServiceImpl implements IPatientService {
     private final IPatientRepository patientRepository;
     @Override
     public Patient createPatient(PatientReq req) {
+        log.info("Saving new patient entity to database for email: {}", req.getEmail());
         Patient patient = Patient.builder()
                 .fullName(req.getFullName())
                 .email(req.getEmail())
@@ -29,6 +32,7 @@ public class PatientServiceImpl implements IPatientService {
 
     @Override
     public void deletePatient(Long id) {
+        log.info("Deleting patient record with ID: {}", id);
         Patient deletePatient = patientRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found id " + id));
         patientRepository.delete(deletePatient);
     }
@@ -45,6 +49,7 @@ public class PatientServiceImpl implements IPatientService {
 
     @Override
     public Patient updatePatient(Long id, PatientReq req) {
+        log.info("Updating patient record for ID: {}", id);
         Patient updatePatient = patientRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found id " + id));
         updatePatient.setFullName(req.getFullName());
         updatePatient.setEmail(req.getEmail());
